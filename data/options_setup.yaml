@@ -4,7 +4,7 @@
 # For Chrome command-line arguments, simply add them as '{name}: "{argument}"' 
 # Multiple arguments can be typed on the same line, separated by space.
 # This is the entire list of Chrome arguments: https://peter.sh/experiments/chromium-command-line-switches/.
-# Entries with '_' at the beginning of their name are ignored by the program, so they can be removed without being deleted. 
+# Entries with '_' at the beginning of their name are ignored by the program, so they can be removed without being erased. 
 
 _example:
     - "This entry will be ignored, because of the '_' at the beginning."
