@@ -8,17 +8,17 @@ import sys
 import os
 
 HOMEPATH     = os.path.dirname(os.path.realpath(__file__))
-DATAPATH     = f"{HOMEPATH}/data"
-OPTIONSPATH  = f"{DATAPATH}/options.yaml"  # path to editable options file
-SELECTEDPATH = f"{DATAPATH}/selected.json" # path to file where the current selection is saved
-sys.stderr  = open(f'{DATAPATH}/errors.txt', "a")
+DATAPATH     = f"{HOMEPATH}\\data"
+OPTIONSPATH  = f"{DATAPATH}\\options.yaml"  # path to editable options file
+SELECTEDPATH = f"{DATAPATH}\\selected.json" # path to file where the current selection is saved
+sys.stderr  = open(f'{DATAPATH}\\errors.txt', "a")
 
 
 if not os.path.exists(OPTIONSPATH):
-    os.replace(f"{DATAPATH}/options_setup.yaml", OPTIONSPATH)
+    os.replace(f"{DATAPATH}\\options_setup.yaml", OPTIONSPATH)
 
 if not os.path.exists(SELECTEDPATH):
-    os.replace(f"{DATAPATH}/selected_setup.json", SELECTEDPATH)
+    os.replace(f"{DATAPATH}\\selected_setup.json", SELECTEDPATH)
 
 
 KEEP_RUNNING = "Keep running after search"
@@ -184,7 +184,7 @@ def main():
 
         # edit the selectable options
         if path == "Edit options":
-            os.startfile(OPTIONSPATH)
+            subprocess.run(f'explorer {OPTIONSPATH}', capture_output=False, shell=True)
 
         if path in ["Exit", key.ESC, key.BACKSPACE]:
             menu.exitInterface()
