@@ -33,9 +33,9 @@ def main():
             cls()
             moveCursor(max(int(os.get_terminal_size()[1] / 2) - 4, 0), 0)
         
-        full_options = yaml.safe_load(open(OPTIONSPATH))
+        full_options = yaml.safe_load(open(OPTIONSPATH, encoding="utf-8"))
         # selected dictionary entry and chrome arguments
-        selected = json.load(open(SELECTEDPATH))
+        selected = json.load(open(SELECTEDPATH, encoding="utf-8"))
         selected_dict = selected["dict"]
         selected_args = selected["args"]
         
@@ -67,7 +67,7 @@ def main():
     menu_structure = yaml.safe_load(open(f"{DATAPATH}/main_menu.yaml"))
 
     # full options.yaml (python dict with the dictionary links and the actual chrome args)
-    full_options = yaml.safe_load(open(OPTIONSPATH))
+    full_options = yaml.safe_load(open(OPTIONSPATH, encoding="utf-8"))
     # getting option names in the order of options.yaml
     options = [option for option in full_options if option and option[0] != '_' and full_options[option]]
 
@@ -78,7 +78,7 @@ def main():
     all_args = [arg for arg in options if isinstance(full_options[arg], str)]
 
     # selected dictionary entry and chrome arguments
-    selected = json.load(open(SELECTEDPATH))
+    selected = json.load(open(SELECTEDPATH, encoding="utf-8"))
     selected_dict = selected["dict"]
     selected_args = selected["args"]
 
