@@ -2,6 +2,7 @@
 
 ## Description
 Menu for choosing online dictionaries to look up words and phrases (through the Google Chrome console command).
+Run with ```python get_dicts.py```.
 
 ## Requirements 
 - The [ConsoleListInterface](https://github.com/MihneaZar/ConsoleListInterface) for the MenuInterface class;
