@@ -1,7 +1,7 @@
 # Menu Version
 
 ## Description
-Menu for choosing online dictionaries to look up words and phrases (through the Google Chrome console command).
+Menu for choosing online dictionaries to look up words and phrases (through the Google Chrome console command). <br>
 Run with ```python get_dicts.py```.
 
 ## Requirements 
