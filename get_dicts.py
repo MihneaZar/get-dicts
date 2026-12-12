@@ -92,7 +92,7 @@ def main():
 
     exit_on_search = True
 
-    menu = MenuInterface(menu_structure, dontPrintMenu=True)
+    menu = MenuInterface(menu_structure, dontPrintMenu=True, edgeColor="blue")
 
     menu.addOptions([], option_dict, "options")
     menu.removeOptions([], ["options"])
@@ -114,10 +114,9 @@ def main():
             for arg in selected_args:
                 args.append(full_options[arg])
             
-            search_prompt  = f'{colored("Selected dictionary", "light_blue")}: {selected_dict}.\n'
-            search_prompt += f'{colored("Selected arguments", "light_blue")}: {", ".join([arg for arg in full_options if arg in selected_args])}.\n\n'''
-            search_prompt += f'{colored("Search for", "light_blue")}: '
-            search = menu.separateInteraction(function=lambda: input(search_prompt), showCursor=True).replace(' ', '+')
+            search_info  = f'{colored("Selected dictionary", "light_blue")}: {selected_dict}.\n'
+            search_info += f'{colored("Selected arguments", "light_blue")}: {", ".join([arg for arg in full_options if arg in selected_args])}.\n'''
+            search = menu.separateInteraction(message=search_info, function=lambda: input(f'{colored("Search for", "light_blue")}: '), showCursor=True).replace(' ', '+')
             chrome_arg = " ".join(args)
 
             if not search or search.isspace():
